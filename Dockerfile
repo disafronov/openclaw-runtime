@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.14 AS uv
 
 FROM ghcr.io/openclaw/openclaw:2026.12.7-browser
 
