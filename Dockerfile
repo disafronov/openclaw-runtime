@@ -45,9 +45,12 @@ RUN --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     UV_PROJECT_ENVIRONMENT=/opt/runtime/venv \
     uv sync --locked --no-dev --no-install-project --python /usr/bin/python3
 
-# Ensure user-local tool directories exist for the non-privileged runtime user.
-RUN mkdir -p /home/node/bin /home/node/.local/bin && \
-    chown -R node:node /home/node/bin /home/node/.local
+# Ensure writable user directories exist for runtime state, caches, and tools.
+# Keep caches separate from OpenClaw state and do not touch /home/node/.cache/ms-playwright.
+RUN mkdir -p /home/node/.openclaw /home/node/.npm /home/node/.cache/uv /home/node/bin /home/node/.local/bin && \
+    chown -R node:node /home/node/.openclaw /home/node/.npm /home/node/.cache/uv /home/node/.local /home/node/bin
+
+VOLUME ["/home/node/.openclaw", "/home/node/.npm", "/home/node/.cache/uv", "/home/node/.local"]
 
 USER node
 WORKDIR /app

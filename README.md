@@ -65,18 +65,25 @@ The dependency lists are intentionally empty by default; the lockfile/build mech
 
 The container runs as non-privileged user `node` (UID/GID 1000). The image is designed to work with a read-only root filesystem when required writable paths are mounted.
 
-Paths that must be writable at runtime (depending on your deployment):
+Recommended writable mounts (keep OpenClaw state and tool caches separate):
 
-- `/home/node/.openclaw` - OpenClaw state, config, workspaces, and cache (typical main state volume).
-- `/home/node/.config/openclaw` - OpenClaw auth/config data when mounted by the deployment.
-- `/home/node/.openclaw.update-captures` - update capture data when used by the deployment.
-- `/home/node/.Trash` - trash directory when used by the deployment.
+- `/home/node/.openclaw` - OpenClaw state, config, workspaces, and installed plugins (durable state).
+- `/home/node/.cache/uv` - uv/uvx cache.
+- `/home/node/.npm` - npm/npx cache.
+- `/home/node/.local` - user-installed tools and shims (for example `uv tool` symlinks in `/home/node/.local/bin`) and npm globals (`NPM_CONFIG_PREFIX=/home/node/.local`).
 - `/tmp` - temporary files (for example, mount as tmpfs).
-- `/home/node/.cache` / `/home/node/.local` / `/home/node/bin` - user caches and user-installed tools (`uv`/`npm` caches, local binaries). If your deployment mounts a read-only or separate home layout, ensure these locations are writable when on-demand installs or caches are used.
+
+Additional paths that may be mounted by a specific deployment:
+
+- `/home/node/.config/openclaw` - OpenClaw auth/config data when mounted separately.
+- `/home/node/.openclaw.update-captures` - update capture data when used.
+- `/home/node/.Trash` - trash directory when used.
 
 `/opt/runtime` contains image-baked dependencies and does not need to be writable.
 
-The built-in browser assets shipped by the upstream browser image must remain available at their upstream path (`/home/node/.cache/ms-playwright`). Do not mask this path with an empty mount.
+The built-in browser assets shipped by the upstream browser image must remain available at their upstream path (`/home/node/.cache/ms-playwright`). Do not mount `/home/node`, `/home/node/.cache`, or `/home/node/.cache/ms-playwright` as a volume that masks this path.
+
+The Dockerfile declares `VOLUME` for `/home/node/.openclaw`, `/home/node/.npm`, `/home/node/.cache/uv`, and `/home/node/.local` to make these writable persistence points explicit.
 
 ## Build
 
