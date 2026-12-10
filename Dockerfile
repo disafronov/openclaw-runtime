@@ -56,7 +56,13 @@ USER node
 WORKDIR /app
 
 # Build-time smoke check as the non-privileged runtime user.
-RUN command -v node npm npx python python3 uv uvx && \
-    python3 --version && python --version && uv --version && uvx --version
+RUN command -v node npm npx python python3 uv uvx openclaw direnv jq make rg && \
+    openclaw --help >/dev/null && \
+    python3 --version && python --version && uv --version && uvx --version && \
+    python3 -m venv /tmp/smoke-venv && /tmp/smoke-venv/bin/python --version && rm -rf /tmp/smoke-venv && \
+    test -n "${PLAYWRIGHT_BROWSERS_PATH:-}" && \
+    chromium_bin="$(find "${PLAYWRIGHT_BROWSERS_PATH}" -type f \( -name chrome -o -name chromium -o -name headless_shell \) | head -n 1)" && \
+    test -n "${chromium_bin}" && test -x "${chromium_bin}" && \
+    "${chromium_bin}" --version
 
 # Preserve upstream ENTRYPOINT, CMD, and HEALTHCHECK.

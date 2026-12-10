@@ -2,7 +2,7 @@
 
 Supported, independently versioned Docker image for running [OpenClaw](https://github.com/openclaw/openclaw) with an extensible Node.js and Python tool runtime.
 
-This image is based on the official upstream OpenClaw **browser** image with an explicitly pinned version. OpenClaw is not built from source.
+This image is based on the official upstream OpenClaw **browser** image with an explicitly pinned version (`ghcr.io/openclaw/openclaw:2026.12.7-browser`). OpenClaw is not built from source.
 
 ## Purpose
 
