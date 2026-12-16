@@ -2,7 +2,7 @@
 
 FROM ghcr.io/astral-sh/uv:0.13.15 AS uv
 
-FROM ghcr.io/openclaw/openclaw:2026.12.10-browser
+FROM ghcr.io/openclaw/openclaw:2026.12.12-browser
 
 ARG DEBIAN_FRONTEND=noninteractive
 
