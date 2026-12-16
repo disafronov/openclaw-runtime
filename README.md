@@ -13,7 +13,7 @@ This image is based on the official upstream OpenClaw **browser** image with an 
 ## What the image adds
 
 - Missing system packages for tool-execution parity with `opencode-runtime`: `direnv`, `jq`, `make`, `python-is-python3`, `python3-venv`, `ripgrep` (installed via `apt`). The upstream OpenClaw browser image already provides `bash`, `ca-certificates`, `curl`, `git`, `python3`, and other runtime packages.
-- `uv` and `uvx` from the official Astral image (`ghcr.io/astral-sh/uv`), installed to `/usr/local/bin`.
+- `uv` and `uvx` from the official Astral image (`ghcr.io/astral-sh/uv`), installed to `/usr/local/bin`. The exact uv version is pinned in the Dockerfile.
 - Build-time npm dependencies from `package.json`/`package-lock.json` installed into `/opt/runtime/node_modules`.
 - Build-time Python dependencies from `pyproject.toml`/`uv.lock` installed into `/opt/runtime/venv` using the system Python (`uv sync --locked --no-dev --no-install-project --python /usr/bin/python3`).
 - `PATH` includes `/home/node/bin`, `/home/node/.local/bin`, `/opt/runtime/venv/bin`, and `/opt/runtime/node_modules/.bin`.
